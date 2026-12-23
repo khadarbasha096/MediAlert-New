@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAlert - Smart Medicine Alert System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN AND SIGNUP -->
+    <section id="authPage" class="auth-page">
+        <div class="auth-container">
+
+            <div id="loginBox">
+                <h1>💊 MediAlert</h1>
+                <h2>Welcome Back!</h2>
+                <p>Login to manage your medicines.</p>
+
+                <form id="loginForm">
+                    <input type="email" id="loginEmail"
+                        placeholder="Email Address" required>
+
+                    <input type="password" id="loginPassword"
+                        placeholder="Password" required>
+
+                    <button type="submit">Login</button>
+                </form>
+
+                <p>
+                    <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                </p>
+
+                <p>Don't have an account?
+                    <a href="#" id="showSignup">Create Account</a>
+                </p>
+            </div>
+
+            <div id="signupBox" hidden>
+                <h1>💊 MediAlert</h1>
+                <h2>Create Account</h2>
+                <p>Join MediAlert today.</p>
+
+                <form id="signupForm">
+                    <input type="text" id="signupName"
+                        placeholder="Full Name" required>
+
+                    <input type="email" id="signupEmail"
+                        placeholder="Email Address" required>
+
+                    <input type="password" id="signupPassword"
+                        placeholder="Password (Minimum 8 characters)"
+                        minlength="8" required>
+
+                    <button type="submit">Create Account</button>
+                </form>
+
+                <p>Already have an account?
+                    <a href="#" id="showLogin">Login</a>
+                </p>
+            </div>
+
+            <div id="resetBox" hidden>
+                <h2>Reset Password</h2>
+                <form id="resetForm">
+                    <input type="email" id="resetEmail"
+                        placeholder="Registered Email" required>
+                    <button type="submit">Send Reset Link</button>
+                </form>
+                <a href="#" id="backToLogin">Back to Login</a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN WEBSITE -->
+    <div id="mainApp" hidden>
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">💊 MediAlert</div>
+
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#medicines">My Medicines</a>
+                <a href="#history">History</a>
+                <a href="#family">Family</a>
+                <a href="#profile">Profile</a>
+            </nav>
+
+            <button id="logoutBtn">Logout</button>
+        </header>
+
+
+        <!-- HOME -->
+        <section id="home" class="hero">
+            <h1>Smart Medicine Alert System</h1>
+            <p>Never miss your medicine on time.</p>
+        </section>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section">
+            <h2>Your Dashboard</h2>
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <h3>Total Medicines</h3>
+                    <h1 id="totalMedicines">0</h1>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Today's Reminders</h3>
+                    <h1 id="todayReminders">0</h1>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Medicines Taken</h3>
+                    <h1 id="medicinesTaken">0</h1>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Missed Doses</h3>
+                    <h1 id="missedDoses">0</h1>
+                </div>
+
+            </div>
+
+            <h3>Today's Medicine Schedule</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Dosage</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dailySchedule">
+                        <tr>
+                            <td colspan="5">No reminders available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- MEDICINE MANAGEMENT -->
+        <section id="medicines" class="section">
+            <h2>My Medicines</h2>
+
+            <div class="form-container">
+                <h3>Add New Medicine</h3>
+
+                <form id="medicineForm">
+
+                    <input type="text" id="medicineName"
+                        placeholder="Medicine Name" required>
+
+                    <input type="text" id="medicineDosage"
+                        placeholder="Dosage (e.g. 1 tablet)" required>
+
+                    <input type="text" id="medicineInstructions"
+                        placeholder="Instructions">
+
+                    <label for="medicineTime">Reminder Time</label>
+                    <input type="time" id="medicineTime" required>
+
+                    <label for="medicineStartDate">Start Date</label>
+                    <input type="date" id="medicineStartDate" required>
+
+                    <label for="medicineEndDate">End Date (Optional)</label>
+                    <input type="date" id="medicineEndDate">
+
+                    <button type="submit">Add Medicine</button>
+
+                </form>
+            </div>
+
+            <h3>Medicine List</h3>
+            <div id="medicineList">
+                <p>No medicines added yet.</p>
+            </div>
+        </section>
+
+
+        <!-- MEDICINE HISTORY -->
+        <section id="history" class="section">
+            <h2>Medicine History</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Dosage</th>
+                            <th>Date</th>
+                            <th>Scheduled Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyList">
+                        <tr>
+                            <td colspan="5">No history available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- FAMILY CONTACTS -->
+        <section id="family" class="section">
+            <h2>Family Members</h2>
+            <p>Add trusted contacts who can receive missed-dose alerts.</p>
+
+            <form id="familyForm">
+                <input type="text" id="familyName"
+                    placeholder="Contact Name" required>
+
+                <input type="email" id="familyEmail"
+                    placeholder="Contact Email" required>
+
+                <input type="tel" id="familyPhone"
+                    placeholder="Phone Number (Optional)">
+
+                <label>
+                    <input type="checkbox" id="familyConsent" required>
+                    I confirm that this contact has agreed to receive alerts.
+                </label>
+
+                <button type="submit">Add Family Contact</button>
+            </form>
+
+            <div id="familyList">
+                <p>No family contacts added.</p>
+            </div>
+        </section>
+
+
+        <!-- PROFILE -->
+        <section id="profile" class="section">
+            <h2>My Profile</h2>
+
+            <form id="profileForm">
+                <input type="text" id="profileName"
+                    placeholder="Full Name">
+
+                <input type="email" id="profileEmail"
+                    placeholder="Email Address" disabled>
+
+                <input type="tel" id="profilePhone"
+                    placeholder="Phone Number">
+
+                <button type="submit">Update Profile</button>
+            </form>
+        </section>
+
+
+        <!-- SUBSCRIPTION -->
+        <section id="subscription" class="section">
+            <h2>My Subscription</h2>
+
+            <div class="dashboard-card">
+                <h3>Current Plan: Free</h3>
+                <p id="subscriptionStatus">Status: Active</p>
+                <p>Manage your MediAlert subscription here.</p>
+            </div>
+        </section>
+
+
+        <!-- ALARM CONTROLS -->
+        <section id="alarmSection" class="section" hidden>
+            <h2>Medicine Reminder Alert</h2>
+            <p id="alarmMedicineName">Medicine reminder is due!</p>
+
+            <button id="stopAlarmBtn">Stop Alarm</button>
+            <button id="alarmTakenBtn">Mark as Taken</button>
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <h3>💊 MediAlert</h3>
+            <p>Smart Medicine Alert System</p>
+            <p>Stay Healthy. Stay on Time.</p>
+            <p>© 2026 MediAlert. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+<button id="enableNotifications" type="button">
+    Enable Notifications
+</button>
+</body>
+</html>
